@@ -1,0 +1,415 @@
+:root {
+  --ink: #1d1522;
+  --ink-soft: #62586a;
+  --page: #faf9fb;
+  --line: #e4dfe8;
+  --followers: #ff7f97;
+  --following: #ffc84a;
+
+  color: var(--ink);
+  background: var(--page);
+  font-family: 'Gabarito Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color-scheme: light;
+}
+
+*,
+*::before {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Hides the browser's own file input, but keeps it usable by keyboard. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.intro {
+  text-align: center;
+}
+
+.intro h1 {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.intro p {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+/* ---- The two overlapping circles. Stacked on phones, side by side on wide screens. ---- */
+
+.stage {
+  --size: min(20rem, 84vw);
+  --overlap: 5.5rem;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2rem 0;
+}
+
+.circle {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* The color is a separate layer, so only the color blends and the text stays sharp. */
+.circle::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color);
+  content: '';
+  mix-blend-mode: multiply;
+  transition: transform 180ms ease-out;
+}
+
+.circle--followers {
+  --color: var(--followers);
+  padding-bottom: var(--overlap);
+}
+
+.circle--following {
+  --color: var(--following);
+  margin-top: calc(var(--overlap) * -1);
+  padding-top: var(--overlap);
+}
+
+.circle:hover::before {
+  transform: scale(1.015);
+}
+
+.circle[data-dragging='true']::before {
+  transform: scale(1.05);
+}
+
+.circle:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.circle__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 13rem;
+  max-width: 100%;
+}
+
+.circle__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.circle__count {
+  font-size: 2.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+
+.circle__file {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.circle__hint,
+.circle__drop {
+  font-size: 0.9375rem;
+}
+
+/* Touch screens can't drag and drop files, so don't suggest it there. */
+@media (hover: none) {
+  .circle__drop {
+    display: none;
+  }
+}
+
+.circle__action {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.circle__error:not(:empty) {
+  margin-top: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.compare {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  width: 6.25rem;
+  height: 6.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  transition: scale 180ms ease-out;
+}
+
+.compare:hover:enabled {
+  scale: 1.06;
+}
+
+.compare:disabled {
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: not-allowed;
+}
+
+/* ---- Results ---- */
+
+.results {
+  padding-top: 1rem;
+}
+
+.switch {
+  position: sticky;
+  z-index: 1;
+  top: 0.5rem;
+  display: flex;
+  margin-bottom: 1.25rem;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: var(--ink);
+}
+
+.switch button {
+  flex: 1;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: none;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.switch button:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
+
+.switch button[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+.switch button[aria-pressed='true']:first-child {
+  background: var(--followers);
+}
+
+.switch button[aria-pressed='true']:last-child {
+  background: var(--following);
+}
+
+.result__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--color);
+}
+
+.result--followers {
+  --color: var(--followers);
+}
+
+.result--following {
+  --color: var(--following);
+}
+
+.result h2 {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+.result__count {
+  grid-row: span 2;
+  font-size: 2.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.result ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result li {
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.result li > * {
+  display: block;
+  padding: 0.75rem 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.result li > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.result li > a:focus-visible {
+  outline-offset: -3px;
+}
+
+.result__empty {
+  padding: 1.25rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Help and footer ---- */
+
+.help {
+  max-width: 36rem;
+  margin: 2.5rem auto 0;
+}
+
+.help summary {
+  padding: 0.5rem 0;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.help ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.5rem;
+}
+
+.help li + li {
+  margin-top: 0.5rem;
+}
+
+footer {
+  padding: 1rem 1.25rem 1.5rem;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (width < 48rem) {
+  .results[data-visible='followers'] .result--following,
+  .results[data-visible='following'] .result--followers {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .stage {
+    --size: min(25rem, 48vw);
+    --overlap: 7.5rem;
+
+    flex-direction: row;
+    justify-content: center;
+    margin: 2.5rem 0;
+  }
+
+  .circle--followers {
+    padding: 0 var(--overlap) 0 1.5rem;
+  }
+
+  .circle--following {
+    margin: 0 0 0 calc(var(--overlap) * -1);
+    padding: 0 1.5rem 0 var(--overlap);
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .switch {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

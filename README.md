@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Petty Boop
 
-## Getting Started
+Compares your Instagram followers with the accounts you follow, and shows:
 
-First, run the development server:
+- who follows you, but you don't follow them
+- who you follow, but they don't follow you
+
+It works on computers and phones. There is no backend: the browser reads the
+files itself, so they never leave your device.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.12 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # download the packages the app needs (once)
+npm run dev     # start the app and open the address it prints
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To try it on your phone, connect the phone to the same Wi-Fi, run
+`npm run dev -- --host`, and open the "Network" address on the phone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+No export at hand? Use the made-up files in [`samples`](samples).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | What it does                                       |
+| --------------- | -------------------------------------------------- |
+| `npm test`      | Runs the automated tests                           |
+| `npm run lint`  | Looks for common mistakes in the code              |
+| `npm run build` | Checks the types and builds the site into `dist/`  |
 
-## Learn More
+## Which files it reads
 
-To learn more about Next.js, take a look at the following resources:
+In Instagram, request a download of your information. Choose **JSON** as the
+format and **All time** as the date range. With a shorter range, older followers
+are missing from the file and wrongly show up as not following you.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| File                | Shape                              | Where the name is           |
+| ------------------- | ---------------------------------- | --------------------------- |
+| `followers_1.json`  | a list                             | `string_list_data[0].value` |
+| `following.json`    | `{ "relationships_following": [] }` | `title`                     |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+If you have several followers files (`followers_2.json` and so on), select them
+all at once. Simple lists such as `["anna", "ben"]` or `[{ "username": "anna" }]`
+work too.
 
-## Deploy on Vercel
+Only names are compared. Capitals, dates and links are ignored.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Where things are
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  App.tsx                    the page: remembers the files and the result
+  index.css                  all styling
+  components/FileCircle.tsx  one circle where you add a file
+  components/ResultList.tsx  one list of names
+  lib/readListFiles.ts       reads the chosen files and joins them
+  lib/parseAccounts.ts       finds the names in the JSON
+  lib/compareAccounts.ts     compares the two lists
+```
+
+The files in `lib` don't use React, so they can be tested without a browser.

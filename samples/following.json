@@ -1,0 +1,121 @@
+{
+  "relationships_following": [
+    {
+      "title": "big.famous.person",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/big.famous.person",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "coffee.daily",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/coffee.daily",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "max_on_tour",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/max_on_tour",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "studio.north",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/studio.north",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "ex.classmate",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/ex.classmate",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "loud.sneakers",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/loud.sneakers",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "weekend.maps",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/weekend.maps",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "milo.bakes",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/milo.bakes",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "sanne_draws",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/sanne_draws",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "the.quiet.cyclist",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/the.quiet.cyclist",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "noor.codes",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/noor.codes",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "jasper_vd",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/jasper_vd",
+          "timestamp": 1735689600
+        }
+      ]
+    },
+    {
+      "title": "lena.outdoors",
+      "string_list_data": [
+        {
+          "href": "https://www.instagram.com/_u/lena.outdoors",
+          "timestamp": 1735689600
+        }
+      ]
+    }
+  ]
+}
