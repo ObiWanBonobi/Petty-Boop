@@ -138,13 +138,13 @@ export default function App() {
           <summary>Where do I find these files?</summary>
           <ol>
             <li>
-              In Instagram’s settings > Meta Account > Your information and permissions > 
-              export your information
+              In Instagram’s settings &#8594; Meta Account &#8594; Your information and permissions 
+              &#8594; export your information
             </li>
             <li>
-              Create Export > Chose your export location > Only select followers and 
-              following in customize information > seet All time in Date Range > change 
-              Format to JSON > Start export 
+              Create Export &#8594; Chose your export location &#8594; Only select followers and 
+              following in customize information &#8594; seet All time in Date Range &#8594; 
+              change Format to JSON &#8594; Start export 
             </li>
             <li>
               Drag and drop the JSON file to the corresponding bubble and click Compare
