@@ -138,19 +138,19 @@ export default function App() {
           <summary>Where do I find these files?</summary>
           <ol>
             <li>
-              In Instagram’s settings, search for “Download your information”
-              and request a copy of your followers and following.
+              In Instagram’s settings > Meta Account > Your information and permissions > 
+              export your information
             </li>
             <li>
-              Choose <strong>JSON</strong> as the format and{' '}
-              <strong>All time</strong> as the date range. With a shorter range,
-              older followers are missing from the file and will wrongly show up
-              as not following you.
+              Create Export > Chose your export location > Only select followers and 
+              following in customize information > seet All time in Date Range > change 
+              Format to JSON > Start export 
             </li>
             <li>
-              Unzip the download. The files are in the folder
-              “followers_and_following”. If there are several followers files,
-              select them all at once.
+              Drag and drop the JSON file to the corresponding bubble and click Compare
+            </li>
+            <li>
+              CLick on the names to see their account. The list can show some unactive accounts.
             </li>
           </ol>
         </details>
