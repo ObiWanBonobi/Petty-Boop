@@ -138,19 +138,22 @@ export default function App() {
           <summary>Where do I find these files?</summary>
           <ol>
             <li>
-              In Instagram’s settings &#8594; Meta Account &#8594; Your information and permissions 
-              &#8594; export your information
+              In Instagram’s settings &#8594; Meta Account &#8594; Your
+              information and permissions &#8594; Export your information.
             </li>
             <li>
-              Create Export &#8594; Chose your export location &#8594; Only select followers and 
-              following in customize information &#8594; seet All time in Date Range &#8594; 
-              change Format to JSON &#8594; Start export 
+              Create export &#8594; Choose your export location &#8594; Select
+              only followers and following in Customize information &#8594; Set
+              Date range to All time &#8594; Change Format to JSON &#8594; Start
+              export.
             </li>
             <li>
-              Drag and drop the JSON file to the corresponding bubble and click Compare
+              Drag and drop each JSON file onto the corresponding bubble and
+              click Compare.
             </li>
             <li>
-              CLick on the names to see their account. The list can show some unactive accounts.
+              Click on the names to see their accounts. The list can show some
+              inactive accounts.
             </li>
           </ol>
         </details>
