@@ -91,6 +91,8 @@ button {
   --size: min(20rem, 84vw);
   --overlap: 5.5rem;
   --direction: to bottom;
+  /* Smaller than the overlap, so the button fits inside it. */
+  --button: 4.25rem;
 
   position: relative;
   isolation: isolate;
@@ -213,12 +215,14 @@ button {
   z-index: 1;
   top: 50%;
   left: 50%;
-  width: 6.25rem;
-  height: 6.25rem;
+  width: var(--button);
+  height: var(--button);
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: var(--ink);
   color: #fff;
+  font-size: 0.8125rem;
   font-weight: 700;
   transform: translate(-50%, -50%);
   transition: scale 180ms ease-out;
@@ -386,6 +390,7 @@ footer {
     --size: min(25rem, 48vw);
     --overlap: 7.5rem;
     --direction: to right;
+    --button: 6.25rem;
 
     flex-direction: row;
     justify-content: center;
@@ -399,6 +404,10 @@ footer {
   .circle--following {
     margin: 0 0 0 calc(var(--overlap) * -1);
     padding: 0 1.5rem 0 var(--overlap);
+  }
+
+  .compare {
+    font-size: inherit;
   }
 
   .results {
