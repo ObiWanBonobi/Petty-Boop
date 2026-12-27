@@ -8,7 +8,11 @@ Compares your Instagram followers with the accounts you follow, and shows:
 It works on computers and phones. There is no backend: the browser reads the
 files itself, so they never leave your device.
 
-## Run it
+**Open the app: <https://obiwanbonobi.github.io/Petty-Boop/>**
+
+## Run it on your own computer
+
+You only need this to change the code. To use the app, open the link above.
 
 You need [Node.js](https://nodejs.org) 22.12 or newer.
 
@@ -27,6 +31,12 @@ No export at hand? Use the made-up files in [`samples`](samples).
 | `npm test`      | Runs the automated tests                           |
 | `npm run lint`  | Looks for common mistakes in the code              |
 | `npm run build` | Checks the types and builds the site into `dist/`  |
+
+## How it gets online
+
+Each merge into `master` starts the steps in `.github/workflows/deploy.yml`.
+GitHub runs the tests, builds the app and publishes it to GitHub Pages. If a
+test fails, the version that is already online stays as it is.
 
 ## Which files it reads
 
