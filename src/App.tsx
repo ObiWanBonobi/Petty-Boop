@@ -148,12 +148,14 @@ export default function App() {
               export.
             </li>
             <li>
-              Drag and drop each JSON file onto the corresponding bubble and
+              Open or drag and drop each JSON file onto the corresponding bubble and
               click Compare.
             </li>
             <li>
-              Click on the names to see their accounts. The list can show some
-              inactive accounts.
+              Each name can be clicked to open this users account.
+            </li>
+            <li>
+              The list can show some inactive accounts.
             </li>
           </ol>
         </details>
