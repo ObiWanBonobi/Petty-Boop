@@ -68,7 +68,7 @@ export default function App() {
         <header className="intro">
           <h1>Petty Boop</h1>
           <p>
-            Find out who doesn’t follow you back, and who you forgot to follow.
+            Be petty and find out who doesn't follow you back on Instagram. Or be kind and follow back the people you forgot.
           </p>
         </header>
 
