@@ -1,10 +1,15 @@
 :root {
-  --ink: #1d1522;
-  --ink-soft: #62586a;
-  --page: #faf9fb;
-  --line: #e4dfe8;
-  --followers: #ff7f97;
-  --following: #ffc84a;
+  --ink: #262626;
+  --ink-soft: #666;
+  --page: #fafafa;
+  --line: #dbdbdb;
+
+  /* One gradient from purple to yellow, split over the two lists.
+     White text is readable on the first half, dark text on the second. */
+  --followers: #7638b5, #d62976;
+  --followers-text: #fff;
+  --following: #fa7e1e, #fed563;
+  --following-text: var(--ink);
 
   color: var(--ink);
   background: var(--page);
@@ -85,6 +90,7 @@ button {
 .stage {
   --size: min(20rem, 84vw);
   --overlap: 5.5rem;
+  --direction: to bottom;
 
   position: relative;
   isolation: isolate;
@@ -102,6 +108,7 @@ button {
   width: var(--size);
   height: var(--size);
   border-radius: 50%;
+  color: var(--text);
   text-align: center;
   cursor: pointer;
 }
@@ -112,19 +119,21 @@ button {
   z-index: -1;
   inset: 0;
   border-radius: 50%;
-  background: var(--color);
+  background: linear-gradient(var(--direction, to right), var(--colors));
   content: '';
-  mix-blend-mode: multiply;
+  mix-blend-mode: lighten;
   transition: transform 180ms ease-out;
 }
 
 .circle--followers {
-  --color: var(--followers);
+  --colors: var(--followers);
+  --text: var(--followers-text);
   padding-bottom: var(--overlap);
 }
 
 .circle--following {
-  --color: var(--following);
+  --colors: var(--following);
+  --text: var(--following-text);
   margin-top: calc(var(--overlap) * -1);
   padding-top: var(--overlap);
 }
@@ -259,16 +268,14 @@ button {
   outline-offset: -4px;
 }
 
-.switch button[aria-pressed='true'] {
-  color: var(--ink);
-}
-
 .switch button[aria-pressed='true']:first-child {
-  background: var(--followers);
+  background: linear-gradient(to right, var(--followers));
+  color: var(--followers-text);
 }
 
 .switch button[aria-pressed='true']:last-child {
-  background: var(--following);
+  background: linear-gradient(to right, var(--following));
+  color: var(--following-text);
 }
 
 .result__header {
@@ -277,15 +284,18 @@ button {
   align-items: center;
   padding: 1rem 1.25rem;
   border-radius: 1rem;
-  background: var(--color);
+  background: linear-gradient(var(--direction, to right), var(--colors));
+  color: var(--text);
 }
 
 .result--followers {
-  --color: var(--followers);
+  --colors: var(--followers);
+  --text: var(--followers-text);
 }
 
 .result--following {
-  --color: var(--following);
+  --colors: var(--following);
+  --text: var(--following-text);
 }
 
 .result h2 {
@@ -375,6 +385,7 @@ footer {
   .stage {
     --size: min(25rem, 48vw);
     --overlap: 7.5rem;
+    --direction: to right;
 
     flex-direction: row;
     justify-content: center;
